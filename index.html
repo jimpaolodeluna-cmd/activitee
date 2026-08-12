@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Activity 3</title>
+  <style>
+    table, th, td {
+      border: 1px solid black;
+      border-collapse: collapse;
+      padding: 6px;
+    }
+  </style>
+</head>
+<body>
+  <h2>Sort Entered Array ni Jim</h2>
+
+  <p>Enter numbers:</p>
+  <input type="text" id="sortInput">
+  <button onclick="mySortFunction()">Sort </button>
+
+  <p id="originalDisplay"></p>
+  <p id="sortedDisplay"></p>
+
+  <div id="tableArea"></div>
+
+  <script>
+    function mySortFunction() {
+      var inputString = document.getElementById("sortInput").value;
+      var stringArray = inputString.split(",");
+      
+      var origArray = [];
+      var sortArray = [];
+
+   
+      for (var i = 0; i < stringArray.length; i++) {
+        var num = Number(stringArray[i].trim());
+        origArray.push(num);
+        sortArray.push(num);
+      }
+
+      for (var i = 0; i < sortArray.length; i++) {
+        for (var j = 0; j < sortArray.length - 1; j++) {
+      
+          if (sortArray[j] > sortArray[j + 1]) {
+      
+            var temp = sortArray[j];
+            sortArray[j] = sortArray[j + 1];
+            sortArray[j + 1] = temp;
+          }
+        }
+      }
+
+
+      document.getElementById("originalDisplay").innerHTML = "Original Array: " + origArray.join(", ");
+      document.getElementById("sortedDisplay").innerHTML = "Sorted Array: " + sortArray.join(", ");
+
+
+      var tableHTML = "<table><tr><th>Index</th><th>Before Sorting</th><th>After Sorting</th></tr>";
+      
+      for (var k = 0; k < origArray.length; k++) {
+        tableHTML += "<tr>";
+        tableHTML += "<td>" + k + "</td>";
+        tableHTML += "<td>" + origArray[k] + "</td>";
+        tableHTML += "<td>" + sortArray[k] + "</td>";
+        tableHTML += "</tr>";
+      }
+      
+      tableHTML += "</table>";
+      document.getElementById("tableArea").innerHTML = tableHTML;
+    }
+  </script>
+</body>
+</html>
